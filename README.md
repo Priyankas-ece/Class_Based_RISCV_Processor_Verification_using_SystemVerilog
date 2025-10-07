@@ -19,6 +19,43 @@ The overall approach provides better test isolation, easier debugging, and focus
 
 ---
 
+## 🔄 RISC-V 32-bit Pipeline
+The processor implements a **five-stage pipeline** to improve instruction throughput. Each stage performs a specific part of the instruction execution:
+
+### 1. Instruction Fetch (IF)
+- Fetches instructions from the **Instruction Memory** using the **Program Counter (PC)**.  
+- PC is incremented or updated for branches.  
+- Outputs the instruction and PC to the next stage.
+
+### 2. Instruction Decode (ID)
+- Decodes instruction fields (opcode, funct3, funct7, registers) using the **Extractor module**.  
+- Reads source registers from the **Register File**.  
+- Generates control signals via the **Control Unit** for ALU operations, memory access, and pipeline control.
+
+### 3. Execution (EX)
+- Performs arithmetic or logical operations in the **ALU**.  
+- Calculates branch targets and evaluates branch conditions.  
+- Uses **Forwarding Unit** to handle data hazards.  
+- Pipeline register `EXRegister` passes results to the next stage.
+
+### 4. Memory Access (MEM)
+- Reads from or writes to **Data Memory** for load/store instructions.  
+- Updates memory address and data based on ALU results.  
+- Pipeline register `MEMRegister` passes outputs to Write-Back.
+
+### 5. Write-Back (WB)
+- Writes the results of ALU operations or memory loads back into the **Register File**.  
+- Ensures that the processor’s architectural state is correctly updated for the next instructions.  
+- Pipeline register `WBRegister` ensures correct timing.
+
+### ⚡ Pipeline Highlights
+- **Data Forwarding:** Resolves read-after-write hazards by forwarding data from later stages to earlier stages.  
+- **Control Signals:** Generated at ID stage, used across the pipeline to control ALU, memory, and write-back.  
+- **Pipeline Registers:** `IDRegister`, `EXRegister`, `MEMRegister`, and `WBRegister` store intermediate data between stages.  
+- **Hazard Management:** Forwarding and pipeline registers minimize stalls and maintain correct instruction execution order.
+
+---
+
 ## 🧠 About the Design
 
 The processor design consists of several SystemVerilog modules, each representing a component of the RISC-V datapath and control path.
@@ -68,7 +105,7 @@ Each module has a **dedicated testbench file** that defines:
 | **extractor_test.sv** | Checks correct extraction of instruction fields. |
 | **ForwardingUnit_test.sv** | Tests forwarding paths and hazard control. |
 | **Instruction_Memory_test.sv** | Validates instruction fetch operations. |
-| **mux*_test.sv** | Verifies multiplexers’ selection logic. |
+| **mux_test.sv** | Verifies multiplexers’ selection logic. |
 | **parser_test.sv** | Ensures correct parsing of binary instruction data. |
 | **program_counter_test.sv** | Tests PC increment and branch address update. |
 | **RegisterFile_test.sv** | Validates read/write operations on register file. |
@@ -117,4 +154,4 @@ By testing each design block individually through class-based testbenches, it en
 
 ## 👩‍💻 Author
 **Priyanka S**  
-VLSI Design and Verification Enthusiast | RISC-V Learner
+VLSI Design and Verification Enthusiast 
