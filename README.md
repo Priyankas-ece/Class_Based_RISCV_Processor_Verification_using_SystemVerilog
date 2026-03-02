@@ -1,7 +1,7 @@
 # Class-Based RISC-V Processor Verification using SystemVerilog
 
 ## 🧩 Introduction
-This project presents the design and **class-based functional verification** of a **32-bit RISC-V processor** using **SystemVerilog**.  
+This project presents the design and **class-based functional verification** of a **64-bit RISC-V processor** using **SystemVerilog**.  
 The objective is to verify each design block of the processor pipeline through modular, class-oriented testbenches to ensure correctness, modularity, and design reliability.
 
 Each block of the processor (ALU, Control Unit, Memory, etc.) is verified individually using a dedicated SystemVerilog testbench class.  
@@ -10,7 +10,7 @@ The overall approach provides better test isolation, easier debugging, and focus
 ---
 
 ## ⚙️ Features of RISC-V
-- **Open and extensible architecture (RV32I)**.  
+- **Open and extensible architecture**.  
 - **Five-stage pipeline:** Instruction Fetch, Decode, Execute, Memory, and Write Back.  
 - **Load/Store-based architecture** for efficient instruction execution.  
 - **Simple control unit** supporting core instruction formats.  
@@ -19,7 +19,7 @@ The overall approach provides better test isolation, easier debugging, and focus
 
 ---
 
-## 🔄 RISC-V 32-bit Pipeline
+## 🔄 RISC-V 64-bit Pipeline
 The processor implements a **five-stage pipeline** to improve instruction throughput. Each stage performs a specific part of the instruction execution:
 
 ### 1. Instruction Fetch (IF)
